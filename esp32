@@ -1,3 +1,4 @@
+
 #include <WiFiManager.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
@@ -13,7 +14,7 @@
 // =====================================================
 // IDENTIFICACAO DO SENSOR
 // =====================================================
-#define SENSOR_NUM 10
+#define SENSOR_NUM 1
 
 // =====================================================
 // HARDWARE E PINOS
@@ -38,12 +39,13 @@ String ROTA_PORTA_TEMPO;
 String ROTA_PORTA_HISTORICO;
 
 const char* FIREBASE_HOST =
-  "triangulo-ir-default-rtdb.firebaseio.com";
+  "etecmed-camarafria-default-rtdb.firebaseio.com";
+ 
 
 // Insira uma credencial NOVA do Firebase.
 // Não compartilhe nem publique esta chave.
 const char* FIREBASE_TOKEN =
-  "hNB3bkE4KlQ94WsHwS8DqcEpoKeJKBu9wFUxL0s4";
+  "qMa76nFbYatad41L4GJwWhBx5QFUxmEJ3dPOibII";
 
 // =====================================================
 // OBJETOS
