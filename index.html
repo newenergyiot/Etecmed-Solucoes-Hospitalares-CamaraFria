@@ -1,1 +1,399 @@
 
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NewEnergy | Monitoramento Inteligente</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta Panorama Health / High-End Tech */
+      --brand-primary: #1a365d;
+      --brand-accent: #007aff;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --error: #e11d48;
+      --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05),
+                     0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(0, 122, 255, 0.03) 0, transparent 50%),
+        radial-gradient(at 50% 0%, rgba(26, 54, 93, 0.03) 0, transparent 50%);
+      color: var(--text-dark);
+
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      padding: 30px 16px 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      text-align: left;
+      margin: auto 0;
+    }
+
+    .header {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .logo-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--brand-accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--brand-primary);
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      color: var(--text-light);
+      font-size: 14px;
+      margin: 8px 0 0 0;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--text-dark);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      color: var(--text-dark);
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #2d4a77;
+      box-shadow: 0 4px 12px rgba(26, 54, 93, 0.2);
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    #error {
+      font-size: 13px;
+      color: var(--error);
+      background: #fff1f2;
+      border: 1px solid #ffe4e6;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      display: none;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    /* RODAPÉ NEWENERGY */
+    .newenergy-footer {
+      width: 100%;
+      margin-top: auto;
+      padding: 25px 10px 18px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .newenergy-footer p {
+      margin: 5px 0;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .newenergy-footer .footer-brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+
+    .newenergy-footer .footer-author {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-top: 12px;
+    }
+
+    .newenergy-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 10px;
+    }
+
+    .newenergy-footer a {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--brand-accent);
+      transition: color 0.2s ease;
+    }
+
+    .newenergy-footer a:hover {
+      color: var(--brand-primary);
+      text-decoration: underline;
+    }
+
+    ::selection {
+      background: rgba(0, 122, 255, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 14px 0;
+      }
+
+      .card {
+        padding: 35px 24px;
+      }
+
+      .newenergy-footer {
+        padding: 20px 8px 15px;
+      }
+    }
+
+    @media (max-height: 650px) {
+      body {
+        padding-top: 15px;
+      }
+
+      .card {
+        padding-top: 28px;
+        padding-bottom: 28px;
+      }
+
+      .header {
+        margin-bottom: 22px;
+      }
+
+      .footer-note {
+        margin-top: 20px;
+        padding-top: 16px;
+      }
+    }
+  </style>
+
+  <!-- Firebase SDK v9 Compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div class="header">
+      <div class="logo-badge">Industrial Intelligence</div>
+      <h1>NewEnergy</h1>
+      <p>Acesse o portal de monitoramento</p>
+    </div>
+
+    <div id="error" role="alert" aria-live="polite"></div>
+
+    <div class="input-group">
+      <label for="email">E-mail Corporativo</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="exemplo@empresa.com.br"
+        autocomplete="username">
+    </div>
+
+    <div class="input-group">
+      <label for="password">Senha de Acesso</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Digite sua senha"
+        autocomplete="current-password">
+    </div>
+
+    <button id="btnLogin">Entrar no Sistema</button>
+
+    <div class="footer-note">
+      &copy; 2026 NewEnergy Solutions • Infraestrutura Crítica
+    </div>
+
+  </main>
+
+  <script>
+    // Configuração do Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqCEDAxGfhOBaDRaC7NrW06WCzAXnAgiY",
+      authDomain: "triangulo-ir.firebaseapp.com",
+      databaseURL: "https://triangulo-ir-default-rtdb.firebaseio.com",
+      projectId: "triangulo-ir",
+      storageBucket: "triangulo-ir.firebasestorage.app",
+      messagingSenderId: "24231298396",
+      appId: "1:24231298396:web:f218f281137628a2fdad99"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+
+    const emailEl = document.getElementById("email");
+    const passEl = document.getElementById("password");
+    const btnLogin = document.getElementById("btnLogin");
+    const errorEl = document.getElementById("error");
+
+    // Monitora o estado de autenticação
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        window.location.href = "admin.html";
+      }
+    });
+
+    // Login
+    btnLogin.addEventListener("click", () => {
+
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+
+      if (!email || !pass) {
+        showError("Preencha todos os campos para prosseguir.");
+        return;
+      }
+
+      btnLogin.innerText = "Autenticando...";
+      btnLogin.disabled = true;
+      errorEl.style.display = "none";
+
+      auth.signInWithEmailAndPassword(email, pass)
+        .then(() => {
+          window.location.href = "admin.html";
+        })
+        .catch(err => {
+          console.error("Erro de autenticação:", err);
+
+          btnLogin.innerText = "Entrar no Sistema";
+          btnLogin.disabled = false;
+
+          showError("Acesso negado. Verifique suas credenciais.");
+        });
+    });
+
+    // Exibição de erros
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = "block";
+    }
+
+    // Atalho de teclado para Enter
+    document.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        btnLogin.click();
+      }
+    });
+  </script>
+
+  <!-- RODAPÉ NEWENERGY -->
+  <footer class="newenergy-footer">
+
+    <p class="footer-brand">NEWENERGY SOLUÇÕES</p>
+
+    <p>Automação e Monitoramento Inteligente</p>
+
+    <p class="footer-author">
+      Desenvolvido por Alessandro Souza Pereira
+    </p>
+
+    <div class="footer-links">
+
+      <a
+        href="https://www.instagram.com/newenergy.solucoes/"
+        target="_blank"
+        rel="noopener noreferrer">
+        📷 @newenergy.solucoes
+      </a>
+
+      <a
+        href="https://wa.me/5582987064292"
+        target="_blank"
+        rel="noopener noreferrer">
+        💬 (82) 98706-4292
+      </a>
+
+    </div>
+
+    <p>© 2026 NewEnergy. Todos os direitos reservados.</p>
+
+  </footer>
+
+</body>
+</html>
